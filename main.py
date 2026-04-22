@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi_mcp import FastApiMCP
 from pydantic import BaseModel
 from typing import List, Optional
 import os
@@ -96,6 +97,9 @@ async def health_check():
     """Health check endpoint."""
     return {"status": "healthy", "service": "book-api"}
 
+mcp = FastApiMCP(app)
+
+mcp.mount()
 
 if __name__ == "__main__":
     import uvicorn
